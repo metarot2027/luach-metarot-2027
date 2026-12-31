@@ -158,6 +158,10 @@ body.dark .badge-count{color:#fff}
 .toast{position:fixed;bottom:96px;inset-inline-start:50%;transform:translate(50%,20px);background:#221243;color:#fff;border-radius:15px;padding:13px 20px;font-weight:700;font-size:15px;z-index:90;opacity:0;pointer-events:none;transition:all .35s;box-shadow:0 14px 34px rgba(0,0,0,.35);max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(50%,0)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+.feedback{margin-top:26px}
+.feedback textarea{width:100%;min-height:96px;padding:13px 15px;border-radius:13px;border:1.5px solid var(--border);background:var(--card2);color:var(--text);font:inherit;font-size:16px;outline:none;resize:vertical}
+.feedback textarea:focus{border-color:var(--accent)}
+.feedback .btn{margin-top:10px;width:100%}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;line-height:1.7}
 </style>
 </head>
@@ -210,7 +214,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;line-
 
  <section>
   <h2>המטרות שלי</h2>
-  <p class="sec-sub">מטרות חד־פעמיות מסמנים כבוצעו. מטרות רצף מסמנים בכל יום — המטרה היא לצבור כמה שיותר ימים.</p>
   <div class="filters" id="filters">
    <button class="filter active" data-f="all">הכול</button>
    <button class="filter" data-f="streak">🔥 רצפים</button>
@@ -225,7 +228,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;line-
   </div>
  </section>
 
- <section>
+ <section id="ideasSection">
   <h2>💡 רעיונות למטרות</h2>
   <p class="sec-sub">לחיצה אחת מוסיפה את הרעיון ללוח שלכם. אפשר לערוך או למחוק אחר כך.</p>
   <div class="ideas" id="ideas"></div>
@@ -233,7 +236,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;line-
 
  <section>
   <h2>📊 סיכום שנתי 2027</h2>
-  <p class="sec-sub">פעילות לפי חודשים — ימים שסומנו ברצפים ומטרות שהושלמו. ינואר בימין, דצמבר בשמאל.</p>
+  <p class="sec-sub">פעילות לפי חודשים - ימים שסומנו ברצפים ומטרות שהושלמו.</p>
   <div class="card"><div class="months" id="monthsChart"></div></div>
  </section>
 
@@ -243,7 +246,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;line-
   <div id="badgeCats"></div>
  </section>
 
- <footer>הנתונים נשמרים רק על המכשיר שלכם, בדפדפן הזה.<br>אין חשבון, אין הרשמה, אין שרת. שנה טובה ומלאה בהישגים ✨</footer>
+ <footer>הנתונים נשמרים רק על המכשיר שלכם, בדפדפן הזה.<br>אין חשבון, אין הרשמה. שנה טובה ומלאה בהישגים ✨</footer>
+
+ <section class="feedback">
+  <h2>💬 יש לכם רעיונות לשיפור? או בקשות מיוחדות?</h2>
+  <p class="sec-sub">כתבו לנו כאן:</p>
+  <div class="card">
+   <textarea id="feedbackText" maxlength="2000" placeholder="הרעיון או הבקשה שלכם…"></textarea>
+   <button class="btn" id="feedbackBtn" type="button">שליחה 📩</button>
+  </div>
+ </section>
 </div>
 
 <button class="fab" id="addBtn">➕ מטרה חדשה</button>
@@ -299,12 +311,8 @@ const IDEAS=[
  {t:"בלי אוכל בחוץ",type:"streak",e:"💰",c:"#f59e0b"},
  {t:"לתרגל אנגלית 15 דקות",type:"streak",e:"🎯",c:"#7c3aed"},
  {t:"לישון לפני חצות",type:"streak",e:"🧘",c:"#0891b2"},
- {t:"לשתות 2 ליטר מים ביום",type:"streak",e:"🥗",c:"#0d9488"},
- {t:"לסיים קורס אחד עד הסוף",type:"once",e:"💻",c:"#7c3aed"},
  {t:"לטוס למדינה חדשה",type:"once",e:"✈️",c:"#0891b2"},
  {t:"לקרוא ספר שלם",type:"once",e:"📚",c:"#db2777"},
- {t:"ללמוד שיר אחד בגיטרה",type:"once",e:"🎸",c:"#e11d48"},
- {t:"לצייר ציור ולתלות אותו",type:"once",e:"🎨",c:"#f59e0b"},
  {t:"לארגן את החדר מהיסוד",type:"once",e:"❤️",c:"#16a34a"}
 ];
 const MOTIVATIONS=[
@@ -594,7 +602,10 @@ function renderBadges(){
  $("#badgeTotal").textContent="("+totalEarned+"/50)";
 }
 function renderIdeas(){
- $("#ideas").innerHTML=IDEAS.map((idea,i)=>
+ const used=state.usedIdeas||[];
+ const left=IDEAS.map((idea,i)=>({idea,i})).filter(x=>!used.includes(x.idea.t));
+ $("#ideasSection").style.display=left.length?"":"none";
+ $("#ideas").innerHTML=left.map(({idea,i})=>
   `<button class="idea" data-idea="${i}">${idea.e} ${esc(idea.t)} ${idea.type==="streak"?"🔥":"✅"}</button>`).join("");
 }
 function applyTheme(){
@@ -605,7 +616,20 @@ function applyTheme(){
  const meta=document.querySelector('meta[name="theme-color"]');
  meta.content=state.palette==="sea"?"#0891b2":state.palette==="sunset"?"#e11d48":"#7c3aed";
 }
-function renderAll(){applyTheme();renderHeader();renderGoals();renderMonths();renderBadges();}
+function renderAll(){applyTheme();renderHeader();renderGoals();renderMonths();renderBadges();$("#feedbackBtn").addEventListener("click",async()=>{
+ const txt=$("#feedbackText").value.trim();
+ if(!txt){toast("כתבו משהו קודם 🙂");return;}
+ const btn=$("#feedbackBtn");btn.disabled=true;btn.textContent="שולח…";
+ try{
+  const r=await fetch("https://formsubmit.co/ajax/chashuv2016@gmail.com",{method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({_subject:"לוח מטרות 2027 - רעיון / בקשה",message:txt})});
+  if(!r.ok)throw new Error(r.status);
+  $("#feedbackText").value="";toast("תודה! ההודעה נשלחה 💬");playSound("done");
+ }catch(e){toast("השליחה נכשלה, נסו שוב עוד רגע");}
+ btn.disabled=false;btn.textContent="שליחה 📩";
+});
+renderIdeas();}
 
 /* ---------- goal form ---------- */
 let editingId=null,formType="streak",formColor=COLORS[0],formEmoji=EMOJIS[0];
@@ -647,6 +671,7 @@ function saveGoal(){
 }
 function addIdea(i){
  const idea=IDEAS[i];
+ state.usedIdeas=state.usedIdeas||[]; if(!state.usedIdeas.includes(idea.t))state.usedIdeas.push(idea.t);
  state.goals.push({id:uid(),title:idea.t,type:idea.type,target:null,color:idea.c,emoji:idea.e,
   done:false,doneAt:null,marks:{},created:Date.now()});
  save();toast("נוסף ללוח: "+idea.e+" "+idea.t);playSound("mark");checkBadges();renderAll();
