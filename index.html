@@ -252,8 +252,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;line-
   <h2>💬 יש לכם רעיונות לשיפור? או בקשות מיוחדות?</h2>
   <p class="sec-sub">כתבו לנו כאן:</p>
   <div class="card">
-   <textarea id="feedbackText" maxlength="2000" placeholder="הרעיון או הבקשה שלכם…"></textarea>
-   <button class="btn" id="feedbackBtn" type="button">שליחה 📩</button>
+   <form action="https://formsubmit.co/chashuv2016@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="לוח מטרות 2027 - רעיון / בקשה">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://metarot2027.github.io/luach-metarot-2027/?sent=1">
+    <textarea id="feedbackText" name="message" maxlength="2000" required placeholder="הרעיון או הבקשה שלכם…"></textarea>
+    <button class="btn" id="feedbackBtn" type="submit">שליחה 📩</button>
+   </form>
   </div>
  </section>
 </div>
@@ -616,19 +622,7 @@ function applyTheme(){
  const meta=document.querySelector('meta[name="theme-color"]');
  meta.content=state.palette==="sea"?"#0891b2":state.palette==="sunset"?"#e11d48":"#7c3aed";
 }
-function renderAll(){applyTheme();renderHeader();renderGoals();renderMonths();renderBadges();$("#feedbackBtn").addEventListener("click",async()=>{
- const txt=$("#feedbackText").value.trim();
- if(!txt){toast("כתבו משהו קודם 🙂");return;}
- const btn=$("#feedbackBtn");btn.disabled=true;btn.textContent="שולח…";
- try{
-  const r=await fetch("https://formsubmit.co/ajax/chashuv2016@gmail.com",{method:"POST",
-   headers:{"Content-Type":"application/json","Accept":"application/json"},
-   body:JSON.stringify({_subject:"לוח מטרות 2027 - רעיון / בקשה",message:txt})});
-  if(!r.ok)throw new Error(r.status);
-  $("#feedbackText").value="";toast("תודה! ההודעה נשלחה 💬");playSound("done");
- }catch(e){toast("השליחה נכשלה, נסו שוב עוד רגע");}
- btn.disabled=false;btn.textContent="שליחה 📩";
-});
+function renderAll(){applyTheme();renderHeader();renderGoals();renderMonths();renderBadges();if(new URLSearchParams(location.search).get("sent")){toast("תודה! ההודעה נשלחה 💬");history.replaceState(null,"",location.pathname);}
 renderIdeas();}
 
 /* ---------- goal form ---------- */
