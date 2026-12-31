@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מטרות 2027">
+<meta name="description" content="לוח מטרות אישי לשנת 2027 — מטרות חד־פעמיות ורצפים יומיים, תגים וסיכום שנתי.">
+<title>לוח מטרות 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎯%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c3aed'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E🎯%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"לוח מטרות 2027","short_name":"מטרות 2027","display":"standalone","dir":"rtl","lang":"he","start_url":".","background_color":"#f5f0ff","theme_color":"#7c3aed","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%237c3aed%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E🎯%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --bg:#f5f0ff;--bg2:#ede4ff;--card:#ffffff;--card2:#faf7ff;--text:#2a1650;--muted:#7a6ba3;
+ --accent:#7c3aed;--accent2:#c026d3;--accent-soft:#ede9fe;--gold:#f59e0b;--good:#16a34a;
+ --border:#e3d8fb;--shadow:0 10px 30px rgba(124,58,237,.14);--radius:20px;
+}
+body[data-palette="sea"]{--bg:#ecfeff;--bg2:#cffafe;--card:#ffffff;--card2:#f0fdfa;--text:#083344;--muted:#4d7c8a;--accent:#0891b2;--accent2:#0d9488;--accent-soft:#cffafe;--border:#a5f3fc;--shadow:0 10px 30px rgba(8,145,178,.16)}
+body[data-palette="sunset"]{--bg:#fff1f2;--bg2:#ffe4e6;--card:#ffffff;--card2:#fff7f8;--text:#4c0519;--muted:#9d5c6e;--accent:#e11d48;--accent2:#f97316;--accent-soft:#ffe4e6;--border:#fecdd3;--shadow:0 10px 30px rgba(225,29,72,.15)}
+body.dark{--bg:#17102b;--bg2:#1f1540;--card:#241a45;--card2:#2b2052;--text:#f3efff;--muted:#b3a6d9;--accent-soft:#372a63;--border:#3d2f6e;--shadow:0 10px 30px rgba(0,0,0,.4)}
+body.dark[data-palette="sea"]{--bg:#04202b;--bg2:#06303f;--card:#0a3547;--card2:#0d4157;--text:#ecfeff;--muted:#8fc3d4;--accent-soft:#0e4a5f;--border:#155e75}
+body.dark[data-palette="sunset"]{--bg:#2b0a14;--bg2:#3d0f1e;--card:#471627;--card2:#551c30;--text:#fff1f2;--muted:#e0a3b2;--accent-soft:#671f38;--border:#7f1d3d}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--text);min-height:100vh;transition:background .4s,color .4s}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 110px}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.greet{font-size:clamp(26px,6vw,38px);font-weight:900;line-height:1.15;margin:2px 0 4px}
+.greet .wave{display:inline-block;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}30%{transform:rotate(14deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.icon-btns{display:flex;gap:8px;flex-shrink:0}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:20px;cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .15s}
+.icon-btn:active{transform:scale(.92)}
+.name-row{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.name-row input{flex:1;min-width:180px;padding:13px 16px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:16px;outline:none}
+.name-row input:focus{border-color:var(--accent)}
+.btn{border:0;border-radius:14px;padding:13px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:var(--shadow);transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--card);color:var(--text);border:1.5px solid var(--border);box-shadow:none}
+.btn.small{padding:9px 14px;font-size:14px;border-radius:11px}
+.hero{margin-top:18px;background:var(--card);border:1px solid var(--border);border-radius:26px;box-shadow:var(--shadow);padding:20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring-box{position:relative;width:132px;height:132px;flex-shrink:0;margin-inline:auto}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--accent-soft);stroke-width:11}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring-center b{font-size:27px;font-weight:900}
+.ring-center span{font-size:12px;color:var(--muted)}
+.hero-stats{flex:1;min-width:230px}
+.hero-stats h2{margin:0 0 4px;font-size:21px}
+.motivation{color:var(--muted);margin:0 0 14px;font-size:15px;line-height:1.5}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--accent-soft);border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:700}
+.chip b{color:var(--accent)}
+body.dark .chip b{color:#fff}
+.hint{margin-top:14px;background:var(--card2);border:1.5px dashed var(--border);border-radius:16px;padding:13px 16px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.hint button{background:none;border:0;color:var(--muted);font-size:17px;cursor:pointer;padding:2px 6px}
+section{margin-top:30px}
+section>h2{font-size:22px;font-weight:900;margin:0 0 4px}
+section>.sec-sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filter{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s}
+.filter.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.goals{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.goals{grid-template-columns:1fr 1fr}}
+.goal{background:var(--card);border:1px solid var(--border);border-inline-start:6px solid var(--gc,var(--accent));border-radius:var(--radius);box-shadow:var(--shadow);padding:17px;animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.goal.done{opacity:.75}
+.goal.done .g-title{text-decoration:line-through}
+.g-head{display:flex;align-items:flex-start;gap:10px}
+.g-emoji{font-size:27px;line-height:1.2}
+.g-title{font-size:18px;font-weight:800;margin:0;flex:1;word-break:break-word}
+.g-type{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+body.dark .g-type{color:#fff}
+.g-meta{color:var(--muted);font-size:13.5px;margin:9px 0 0;line-height:1.6}
+.g-meta b{color:var(--text)}
+.progress{height:9px;background:var(--accent-soft);border-radius:99px;overflow:hidden;margin-top:11px}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .6s ease}
+.g-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.g-actions .main{flex:1}
+.mini-btn{border:1.5px solid var(--border);background:var(--card2);color:var(--text);border-radius:11px;padding:9px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.mini-btn.danger{color:#dc2626}
+.marked-today{background:linear-gradient(135deg,var(--good),#22c55e)!important}
+.calendar{margin-top:14px;border-top:1px dashed var(--border);padding-top:12px;display:none}
+.calendar.open{display:block;animation:pop .3s ease both}
+.cal-month{margin-bottom:10px}
+.cal-month h4{margin:0 0 5px;font-size:13px;color:var(--muted)}
+.cal-grid{display:flex;flex-wrap:wrap;gap:3px}
+.day{width:19px;height:19px;border-radius:5px;border:1px solid var(--border);background:var(--card2);font-size:9.5px;display:grid;place-items:center;color:var(--muted);cursor:pointer;padding:0;font-family:inherit;transition:transform .1s}
+.day:hover:not(:disabled){transform:scale(1.18)}
+.day.on{background:var(--gc,var(--accent));border-color:transparent;color:#fff;font-weight:800}
+.day.today{outline:2px solid var(--gold);outline-offset:1px}
+.day:disabled{opacity:.32;cursor:default}
+.empty{background:var(--card);border:1.5px dashed var(--border);border-radius:var(--radius);padding:38px 20px;text-align:center;color:var(--muted)}
+.empty .big{font-size:46px;display:block;margin-bottom:10px}
+.ideas{display:flex;gap:9px;flex-wrap:wrap}
+.idea{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:10px 15px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .15s}
+.idea:hover{border-color:var(--accent);transform:translateY(-2px)}
+.idea:active{transform:scale(.95)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:19px}
+.months{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:8px}
+.month-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.month-bar{width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--accent2),var(--accent));min-height:4px;transition:height .7s ease;position:relative}
+.month-val{font-size:11.5px;font-weight:800;color:var(--accent)}
+body.dark .month-val{color:#fff}
+.month-name{font-size:11.5px;color:var(--muted);font-weight:700}
+.badge-cat{margin-bottom:22px}
+.badge-cat-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.badge-cat-head h3{margin:0;font-size:17px;flex:1}
+.badge-count{font-weight:900;color:var(--accent)}
+body.dark .badge-count{color:#fff}
+.cat-progress{flex-basis:100%;height:8px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+.cat-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--accent2));border-radius:99px;transition:width .6s}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+.badge{background:var(--card2);border:1.5px solid var(--border);border-radius:16px;padding:13px 10px;text-align:center;opacity:.55;filter:grayscale(.85);transition:all .3s}
+.badge.earned{opacity:1;filter:none;border-color:var(--gold);background:linear-gradient(160deg,var(--card),var(--accent-soft));box-shadow:0 6px 18px rgba(245,158,11,.22)}
+.badge .b-ico{font-size:29px;display:block;margin-bottom:5px}
+.badge b{font-size:13.5px;display:block;line-height:1.3}
+.badge span{font-size:11.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
+.fab{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);z-index:40;border:0;border-radius:999px;padding:16px 28px;font:inherit;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 14px 34px rgba(0,0,0,.28);cursor:pointer;transition:transform .15s}
+[dir="rtl"] .fab{transform:translateX(50%)}
+.fab:active{transform:translateX(50%) scale(.95)}
+.modal-bg{position:fixed;inset:0;background:rgba(20,8,45,.55);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);color:var(--text);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:slideup .3s ease both}
+@media(min-width:640px){.modal-bg{align-items:center}.modal{border-radius:26px}}
+@keyframes slideup{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:0 0 16px;font-size:21px;font-weight:900}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+.field input[type=text],.field input[type=number]{width:100%;padding:13px 15px;border-radius:13px;border:1.5px solid var(--border);background:var(--card2);color:var(--text);font:inherit;font-size:16px;outline:none}
+.field input:focus{border-color:var(--accent)}
+.type-pick{display:flex;gap:9px}
+.type-opt{flex:1;border:2px solid var(--border);background:var(--card2);border-radius:15px;padding:14px 10px;text-align:center;cursor:pointer;font:inherit;color:var(--text)}
+.type-opt b{display:block;font-size:15.5px;margin-bottom:3px}
+.type-opt span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.type-opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.pick-row{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:38px;height:38px;border-radius:12px;border:3px solid transparent;cursor:pointer;padding:0}
+.swatch.sel{border-color:var(--text);transform:scale(1.1)}
+.emoji-opt{width:42px;height:42px;border-radius:12px;border:2px solid var(--border);background:var(--card2);font-size:21px;cursor:pointer}
+.emoji-opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.modal-actions .btn{flex:1}
+.palette-opt{display:flex;align-items:center;gap:13px;width:100%;text-align:start;border:2px solid var(--border);background:var(--card2);color:var(--text);border-radius:16px;padding:14px 16px;font:inherit;cursor:pointer;margin-bottom:10px}
+.palette-opt.sel{border-color:var(--accent)}
+.palette-opt b{flex:1;font-size:16px}
+.dots{display:flex;gap:5px}
+.dots i{width:22px;height:22px;border-radius:50%;display:block}
+.check{font-size:19px;color:var(--accent);font-weight:900}
+.toast{position:fixed;bottom:96px;inset-inline-start:50%;transform:translate(50%,20px);background:#221243;color:#fff;border-radius:15px;padding:13px 20px;font-weight:700;font-size:15px;z-index:90;opacity:0;pointer-events:none;transition:all .35s;box-shadow:0 14px 34px rgba(0,0,0,.35);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:42px;line-height:1.7}
+</style>
+</head>
+<body data-palette="purple">
+<canvas id="confetti"></canvas>
+<div class="wrap">
+ <header class="top">
+  <div>
+   <h1 class="greet"><span id="greetIcon">☀️</span> <span id="greetText">שלום</span> <span class="wave">👋</span></h1>
+   <p class="sub" id="dateLine"></p>
+  </div>
+  <div class="icon-btns">
+   <button class="icon-btn" id="paletteBtn" title="עיצוב אישי" aria-label="עיצוב אישי">🎨</button>
+   <button class="icon-btn" id="darkBtn" title="מצב כהה" aria-label="מצב כהה">🌙</button>
+   <button class="icon-btn" id="soundBtn" title="צלילים" aria-label="צלילים">🔊</button>
+  </div>
+ </header>
+
+ <div class="name-row" id="nameRow">
+  <input type="text" id="nameInput" maxlength="30" placeholder="איך קוראים לך? כתבו את השם כאן…" autocomplete="name">
+  <button class="btn" id="saveNameBtn">שמירה</button>
+ </div>
+ <div class="name-row" id="nameEditRow" style="display:none">
+  <button class="btn ghost small" id="editNameBtn">✏️ עריכת שם</button>
+  <button class="btn ghost small" id="removeNameBtn">הסרת שם</button>
+ </div>
+
+ <div class="hero">
+  <div class="ring-box">
+   <svg width="132" height="132" viewBox="0 0 132 132">
+    <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0%" style="stop-color:var(--accent)"/><stop offset="100%" style="stop-color:var(--accent2)"/>
+    </linearGradient></defs>
+    <circle class="ring-bg" cx="66" cy="66" r="56"></circle>
+    <circle class="ring-fg" id="ringFg" cx="66" cy="66" r="56"></circle>
+   </svg>
+   <div class="ring-center"><b id="ringPct">0%</b><span id="ringLabel">משנת 2027</span></div>
+  </div>
+  <div class="hero-stats">
+   <h2>לוח מטרות 2027 🎯</h2>
+   <p class="motivation" id="motivation"></p>
+   <div class="chips" id="summaryChips"></div>
+  </div>
+ </div>
+
+ <div class="hint" id="installHint">
+  <span>📱 רוצים את זה כמו אפליקציה? בתפריט הדפדפן בחרו ״הוספה למסך הבית״ — ואז זה נפתח בלחיצה, בלי חנות ובלי הרשמה.</span>
+  <button id="dismissHint" aria-label="סגירה">✕</button>
+ </div>
+
+ <section>
+  <h2>המטרות שלי</h2>
+  <p class="sec-sub">מטרות חד־פעמיות מסמנים כבוצעו. מטרות רצף מסמנים בכל יום — המטרה היא לצבור כמה שיותר ימים.</p>
+  <div class="filters" id="filters">
+   <button class="filter active" data-f="all">הכול</button>
+   <button class="filter" data-f="streak">🔥 רצפים</button>
+   <button class="filter" data-f="once">✅ חד־פעמיות</button>
+   <button class="filter" data-f="done">🏆 בוצעו</button>
+  </div>
+  <div class="goals" id="goalsList"></div>
+  <div class="empty" id="emptyState" style="display:none">
+   <span class="big">🌱</span>
+   <b>הלוח עוד ריק — וזה בדיוק הזמן להתחיל.</b><br>
+   הוסיפו מטרה ראשונה בכפתור למטה, או בחרו רעיון מהרשימה.
+  </div>
+ </section>
+
+ <section>
+  <h2>💡 רעיונות למטרות</h2>
+  <p class="sec-sub">לחיצה אחת מוסיפה את הרעיון ללוח שלכם. אפשר לערוך או למחוק אחר כך.</p>
+  <div class="ideas" id="ideas"></div>
+ </section>
+
+ <section>
+  <h2>📊 סיכום שנתי 2027</h2>
+  <p class="sec-sub">פעילות לפי חודשים — ימים שסומנו ברצפים ומטרות שהושלמו. ינואר בימין, דצמבר בשמאל.</p>
+  <div class="card"><div class="months" id="monthsChart"></div></div>
+ </section>
+
+ <section>
+  <h2>🏅 התגים שלי <span class="badge-count" id="badgeTotal"></span></h2>
+  <p class="sec-sub">50 תגים ב־5 קטגוריות. הם נפתחים לבד ככל שמתקדמים.</p>
+  <div id="badgeCats"></div>
+ </section>
+
+ <footer>הנתונים נשמרים רק על המכשיר שלכם, בדפדפן הזה.<br>אין חשבון, אין הרשמה, אין שרת. שנה טובה ומלאה בהישגים ✨</footer>
+</div>
+
+<button class="fab" id="addBtn">➕ מטרה חדשה</button>
+
+<div class="modal-bg" id="goalModalBg">
+ <div class="modal" role="dialog" aria-modal="true">
+  <h3 id="goalModalTitle">מטרה חדשה</h3>
+  <div class="field"><label for="gTitle">מה המטרה?</label>
+   <input type="text" id="gTitle" maxlength="80" placeholder="למשל: לקרוא 10 דקות בכל יום"></div>
+  <div class="field"><label>סוג המטרה</label>
+   <div class="type-pick">
+    <button type="button" class="type-opt" data-type="streak"><b>🔥 רצף יומי</b><span>מסמנים כל יום וצוברים כמה שיותר ימים</span></button>
+    <button type="button" class="type-opt" data-type="once"><b>✅ חד־פעמית</b><span>עושים פעם אחת ומסמנים כבוצע</span></button>
+   </div></div>
+  <div class="field" id="targetField"><label for="gTarget">יעד ימים (לא חובה)</label>
+   <input type="number" id="gTarget" min="1" max="365" inputmode="numeric" placeholder="למשל 30, 100, 365…"></div>
+  <div class="field"><label>צבע</label><div class="pick-row" id="colorPick"></div></div>
+  <div class="field"><label>אייקון</label><div class="pick-row" id="emojiPick"></div></div>
+  <div class="modal-actions">
+   <button class="btn" id="saveGoalBtn">שמירה</button>
+   <button class="btn ghost" id="cancelGoalBtn">ביטול</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal-bg" id="paletteModalBg">
+ <div class="modal" role="dialog" aria-modal="true">
+  <h3>🎨 עיצוב אישי</h3>
+  <div id="paletteList"></div>
+  <div class="modal-actions"><button class="btn ghost" id="closePaletteBtn">סגירה</button></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const LS_KEY="goals-board-2027-v1";
+const YEAR=2027;
+const MONTHS=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+const MONTHS_SHORT=["ינו","פבר","מרץ","אפר","מאי","יוני","יולי","אוג","ספט","אוק","נוב","דצמ"];
+const COLORS=["#7c3aed","#0891b2","#e11d48","#f59e0b","#16a34a","#2563eb","#db2777","#0d9488"];
+const EMOJIS=["🎯","🔥","📚","🏃","💰","🎸","✈️","🥗","🧘","💻","🎨","❤️"];
+const PALETTES=[
+ {id:"purple",name:"סגול חלומי",dots:["#7c3aed","#c026d3","#ede9fe"]},
+ {id:"sea",name:"ים טורקיז",dots:["#0891b2","#0d9488","#cffafe"]},
+ {id:"sunset",name:"שקיעה ורודה",dots:["#e11d48","#f97316","#ffe4e6"]}
+];
+const IDEAS=[
+ {t:"לקרוא 10 דקות בכל יום",type:"streak",e:"📚",c:"#2563eb"},
+ {t:"ללכת 8,000 צעדים ביום",type:"streak",e:"🏃",c:"#16a34a"},
+ {t:"בלי אוכל בחוץ",type:"streak",e:"💰",c:"#f59e0b"},
+ {t:"לתרגל אנגלית 15 דקות",type:"streak",e:"🎯",c:"#7c3aed"},
+ {t:"לישון לפני חצות",type:"streak",e:"🧘",c:"#0891b2"},
+ {t:"לשתות 2 ליטר מים ביום",type:"streak",e:"🥗",c:"#0d9488"},
+ {t:"לסיים קורס אחד עד הסוף",type:"once",e:"💻",c:"#7c3aed"},
+ {t:"לטוס למדינה חדשה",type:"once",e:"✈️",c:"#0891b2"},
+ {t:"לקרוא ספר שלם",type:"once",e:"📚",c:"#db2777"},
+ {t:"ללמוד שיר אחד בגיטרה",type:"once",e:"🎸",c:"#e11d48"},
+ {t:"לצייר ציור ולתלות אותו",type:"once",e:"🎨",c:"#f59e0b"},
+ {t:"לארגן את החדר מהיסוד",type:"once",e:"❤️",c:"#16a34a"}
+];
+const MOTIVATIONS=[
+ "יום אחד קטן בכל פעם — ככה בונים שנה גדולה.",
+ "הרצף לא חייב להיות מושלם, הוא רק צריך להמשיך.",
+ "מה שמסמנים היום, מרגישים בסוף השנה.",
+ "מטרה בלי סימון היא רק משאלה. סמנו.",
+ "גם יום חלש שנספר, עדיף על יום מושלם שלא התחיל.",
+ "הגרסה שלכם בסוף 2027 כבר מודה לכם על היום הזה.",
+ "קטן, קבוע, כל יום. זה כל הסוד.",
+ "אל תחכו למוטיבציה — הסימון של היום יוצר אותה."
+];
+let state=load();
+function load(){
+ try{const s=JSON.parse(localStorage.getItem(LS_KEY));if(s&&Array.isArray(s.goals))return Object.assign({name:"",palette:"purple",dark:false,muted:false,goals:[],earned:{},flags:{},hintDismissed:false},s);}catch(e){}
+ return {name:"",palette:"purple",dark:false,muted:false,goals:[],earned:{},flags:{},hintDismissed:false};
+}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+const pad=n=>String(n).padStart(2,"0");
+const dateKey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const todayKey=()=>dateKey(new Date());
+function parseKey(k){const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c);}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- streak math ---------- */
+function streakStats(g){
+ const keys=Object.keys(g.marks||{}).filter(k=>g.marks[k]).sort();
+ const total=keys.length;let best=0,run=0,prev=null;
+ for(const k of keys){const d=parseKey(k);
+  if(prev&&Math.round((d-prev)/864e5)===1)run++;else run=1;
+  if(run>best)best=run;prev=d;}
+ let current=0;const t=new Date();t.setHours(0,0,0,0);
+ let cursor=(g.marks&&g.marks[dateKey(t)])?t:addDays(t,-1);
+ while(g.marks&&g.marks[dateKey(cursor)]){current++;cursor=addDays(cursor,-1);}
+ return {total,best,current};
+}
+function allStats(){
+ const gs=state.goals;
+ const once=gs.filter(g=>g.type==="once"),streaks=gs.filter(g=>g.type==="streak");
+ let totalMarks=0,bestStreak=0,currentMax=0;const markDays=new Set(),markMonths=new Set();
+ for(const g of streaks){const s=streakStats(g);totalMarks+=s.total;bestStreak=Math.max(bestStreak,s.best);currentMax=Math.max(currentMax,s.current);
+  for(const k of Object.keys(g.marks||{}))if(g.marks[k]){markDays.add(k);markMonths.add(k.slice(0,7));}}
+ const doneOnce=once.filter(g=>g.done);
+ const doneMonths=new Set(doneOnce.map(g=>(g.doneAt||"").slice(0,7)).filter(Boolean));
+ return {
+  goals:gs.length,once:once.length,streaks:streaks.length,
+  doneOnce:doneOnce.length,totalMarks,bestStreak,currentMax,
+  activeDays:markDays.size,activeMonths:new Set([...markMonths,...doneMonths]).size,
+  colors:new Set(gs.map(g=>g.color)).size,emojis:new Set(gs.map(g=>g.emoji)).size,
+  bothTypes:once.length>0&&streaks.length>0,
+  targetReached:streaks.some(g=>g.target&&streakStats(g).total>=g.target),
+  allOnceDone:once.length>=3&&doneOnce.length===once.length,
+  weekendMark:[...markDays].some(k=>[5,6].includes(parseKey(k).getDay())),
+  todayMarks:streaks.filter(g=>g.marks&&g.marks[todayKey()]).length
+ };
+}
+
+/* ---------- badges: exactly 50, 5 categories x 10 ---------- */
+const B=(icon,name,desc,test)=>({icon,name,desc,test});
+const BADGE_CATS=[
+ {name:"התחלות ובניית הלוח",badges:[
+  B("🌱","הצעד הראשון","הוספתם מטרה ראשונה",s=>s.goals>=1),
+  B("✍️","יש שם על הלוח","שמרתם את השם שלכם",()=>!!state.name),
+  B("🎨","טעם אישי","בחרתם פלטת צבעים",()=>!!state.flags.paletteChanged),
+  B("🧩","שלוש מטרות","יש 3 מטרות על הלוח",s=>s.goals>=3),
+  B("🗂️","לוח מלא","יש 5 מטרות על הלוח",s=>s.goals>=5),
+  B("⚖️","איזון מושלם","יש גם רצף וגם מטרה חד־פעמית",s=>s.bothTypes),
+  B("🔥","הסימון הראשון","סימנתם יום ראשון ברצף",s=>s.totalMarks>=1),
+  B("✅","הביצוע הראשון","השלמתם מטרה חד־פעמית",s=>s.doneOnce>=1),
+  B("🏗️","בונה לוחות","יש 10 מטרות על הלוח",s=>s.goals>=10),
+  B("🚀","המראה","יש 15 מטרות על הלוח",s=>s.goals>=15)]},
+ {name:"מטרות חד־פעמיות",badges:[
+  B("🎯","בול בפוני","השלמתם מטרה אחת",s=>s.doneOnce>=1),
+  B("✌️","שתיים ברצף","השלמתם 2 מטרות",s=>s.doneOnce>=2),
+  B("🌟","שלישייה מנצחת","השלמתם 3 מטרות",s=>s.doneOnce>=3),
+  B("🖐️","חמש אצבעות","השלמתם 5 מטרות",s=>s.doneOnce>=5),
+  B("🔟","עשירייה","השלמתם 10 מטרות",s=>s.doneOnce>=10),
+  B("🎓","בוגר מטרות","השלמתם 15 מטרות",s=>s.doneOnce>=15),
+  B("🏅","אלוף הביצוע","השלמתם 20 מטרות",s=>s.doneOnce>=20),
+  B("👑","כתר ההשלמות","השלמתם 30 מטרות",s=>s.doneOnce>=30),
+  B("🧹","לוח נקי","כל המטרות החד־פעמיות בוצעו",s=>s.allOnceDone),
+  B("🌈","חמישים גוונים","השלמתם 50 מטרות",s=>s.doneOnce>=50)]},
+ {name:"רצפים",badges:[
+  B("🔥","ניצוץ","רצף של יומיים",s=>s.bestStreak>=2),
+  B("🕯️","להבה קטנה","רצף של 3 ימים",s=>s.bestStreak>=3),
+  B("⚡","חמישה ברצף","רצף של 5 ימים",s=>s.bestStreak>=5),
+  B("📅","שבוע שלם","רצף של 7 ימים",s=>s.bestStreak>=7),
+  B("💪","עשרה ימים","רצף של 10 ימים",s=>s.bestStreak>=10),
+  B("🌊","שבועיים בגל","רצף של 14 ימים",s=>s.bestStreak>=14),
+  B("🏔️","שלושה שבועות","רצף של 21 ימים",s=>s.bestStreak>=21),
+  B("🌕","חודש מלא","רצף של 30 ימים",s=>s.bestStreak>=30),
+  B("🦁","שישים ימי כוח","רצף של 60 ימים",s=>s.bestStreak>=60),
+  B("💎","מאה ימי יהלום","רצף של 100 ימים",s=>s.bestStreak>=100)]},
+ {name:"ימים שנצברו",badges:[
+  B("🌤️","חמישה ימים","צברתם 5 ימי רצף",s=>s.totalMarks>=5),
+  B("🔟","עשרה ימים","צברתם 10 ימי רצף",s=>s.totalMarks>=10),
+  B("🎒","רבע מאה","צברתם 25 ימי רצף",s=>s.totalMarks>=25),
+  B("🏃","חמישים ימים","צברתם 50 ימי רצף",s=>s.totalMarks>=50),
+  B("🌻","שבעים וחמישה","צברתם 75 ימי רצף",s=>s.totalMarks>=75),
+  B("💯","מאה ימים","צברתם 100 ימי רצף",s=>s.totalMarks>=100),
+  B("🌳","מאה וחמישים","צברתם 150 ימי רצף",s=>s.totalMarks>=150),
+  B("🏆","מאתיים ימים","צברתם 200 ימי רצף",s=>s.totalMarks>=200),
+  B("🌍","שלוש מאות","צברתם 300 ימי רצף",s=>s.totalMarks>=300),
+  B("🎆","שנה שלמה","צברתם 365 ימי רצף",s=>s.totalMarks>=365)]},
+ {name:"גיוון ועקביות",badges:[
+  B("🎨","שלושה צבעים","מטרות ב־3 צבעים שונים",s=>s.colors>=3),
+  B("🌈","קשת של מטרות","מטרות ב־5 צבעים שונים",s=>s.colors>=5),
+  B("😀","חגיגת אייקונים","מטרות עם 4 אייקונים שונים",s=>s.emojis>=4),
+  B("🎉","סוף שבוע פעיל","סימנתם יום בסוף שבוע",s=>s.weekendMark),
+  B("📆","חודשיים של פעילות","פעילות ב־2 חודשים שונים",s=>s.activeMonths>=2),
+  B("🗓️","רבעון שלם","פעילות ב־3 חודשים שונים",s=>s.activeMonths>=3),
+  B("🌗","חצי שנה","פעילות ב־6 חודשים שונים",s=>s.activeMonths>=6),
+  B("🎯","יעד שהושג","הגעתם ליעד הימים של רצף",s=>s.targetReached),
+  B("🔱","יום משולש","סימנתם 3 רצפים באותו יום",s=>s.todayMarks>=3),
+  B("♾️","שנה של עקביות","פעילות בכל 12 חודשי השנה",s=>s.activeMonths>=12)]}
+];
+
+/* ---------- sound + confetti ---------- */
+let audioCtx=null;
+function playSound(kind){
+ if(state.muted)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const notes=kind==="badge"?[523,659,784,1047]:kind==="done"?[659,784,1047]:[784,988];
+  notes.forEach((f,i)=>{
+   const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+   o.type="sine";o.frequency.value=f;
+   g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.11);
+   g.gain.exponentialRampToValueAtTime(.22,audioCtx.currentTime+i*.11+.03);
+   g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.11+.34);
+   o.connect(g).connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.11);o.stop(audioCtx.currentTime+i*.11+.4);
+  });
+ }catch(e){}
+}
+const cvs=$("#confetti"),ctx=cvs.getContext("2d");let pieces=[],rafId=null;
+function confetti(n=130){
+ cvs.width=innerWidth;cvs.height=innerHeight;
+ const cols=["#7c3aed","#c026d3","#f59e0b","#22c55e","#06b6d4","#f43f5e"];
+ for(let i=0;i<n;i++)pieces.push({x:Math.random()*cvs.width,y:-20-Math.random()*cvs.height*.35,w:6+Math.random()*7,h:8+Math.random()*9,vy:2.4+Math.random()*3.4,vx:-1.6+Math.random()*3.2,rot:Math.random()*Math.PI,vr:-.12+Math.random()*.24,c:cols[i%cols.length]});
+ if(!rafId)tickConfetti();
+}
+function tickConfetti(){
+ ctx.clearRect(0,0,cvs.width,cvs.height);
+ pieces=pieces.filter(p=>p.y<cvs.height+30);
+ for(const p of pieces){p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
+ rafId=pieces.length?requestAnimationFrame(tickConfetti):null;
+ if(!rafId)ctx.clearRect(0,0,cvs.width,cvs.height);
+}
+let toastTimer=null;
+function toast(msg){
+ const t=$("#toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);
+}
+function checkBadges(celebrate=true){
+ const s=allStats();const newly=[];
+ BADGE_CATS.forEach((cat,ci)=>cat.badges.forEach((b,bi)=>{
+  const id=ci+"-"+bi;
+  if(!state.earned[id]&&b.test(s)){state.earned[id]=todayKey();newly.push(b);}
+ }));
+ if(newly.length){save();
+  if(celebrate){confetti(170);playSound("badge");
+   toast("🏅 תג חדש: "+newly.map(b=>b.icon+" "+b.name).join(" · "));}
+ }
+ return newly;
+}
+
+/* ---------- rendering ---------- */
+let filter="all";const openCals=new Set();
+function greeting(){
+ const h=new Date().getHours();
+ if(h>=5&&h<12)return["בוקר טוב","☀️"];
+ if(h>=12&&h<17)return["צהריים טובים","🌤️"];
+ if(h>=17&&h<21)return["ערב טוב","🌆"];
+ return["לילה טוב","🌙"];
+}
+function renderHeader(){
+ const[g,icon]=greeting();
+ $("#greetIcon").textContent=icon;
+ $("#greetText").textContent=g+(state.name?", "+state.name:"");
+ const now=new Date();
+ $("#dateLine").textContent=now.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("#nameRow").style.display=state.name?"none":"flex";
+ $("#nameEditRow").style.display=state.name?"flex":"none";
+ if(!state.name)$("#nameInput").value="";
+ const start=new Date(YEAR,0,1),end=new Date(YEAR+1,0,1);
+ const pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100));
+ const circ=2*Math.PI*56;
+ const ring=$("#ringFg");ring.style.strokeDasharray=circ;ring.style.strokeDashoffset=circ*(1-pct/100);
+ $("#ringPct").textContent=(pct<10?pct.toFixed(1):Math.round(pct))+"%";
+ $("#ringLabel").textContent=now<start?("עוד "+Math.ceil((start-now)/864e5)+" ימים ל־2027"):now>=end?"2027 הסתיימה":"משנת 2027";
+ const dayOfYear=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+ $("#motivation").textContent="💬 "+MOTIVATIONS[dayOfYear%MOTIVATIONS.length];
+ const s=allStats();
+ const earnedCount=Object.keys(state.earned).length;
+ $("#summaryChips").innerHTML=
+  `<span class="chip">🎯 <b>${s.goals}</b> מטרות</span>`+
+  `<span class="chip">🔥 רצף נוכחי <b>${s.currentMax}</b></span>`+
+  `<span class="chip">📅 <b>${s.totalMarks}</b> ימים נצברו</span>`+
+  `<span class="chip">✅ <b>${s.doneOnce}</b> הושלמו</span>`+
+  `<span class="chip">🏅 <b>${earnedCount}/50</b> תגים</span>`;
+ $("#installHint").style.display=state.hintDismissed?"none":"flex";
+}
+function goalCard(g){
+ const isStreak=g.type==="streak";
+ const s=isStreak?streakStats(g):null;
+ const markedToday=isStreak&&g.marks&&g.marks[todayKey()];
+ let meta="",progress="";
+ if(isStreak){
+  meta=`🔥 רצף נוכחי: <b>${s.current}</b> · שיא: <b>${s.best}</b> · סך הכול: <b>${s.total}</b> ימים`+(g.target?` · יעד: <b>${g.target}</b>`:"");
+  if(g.target)progress=`<div class="progress"><i style="width:${Math.min(100,s.total/g.target*100)}%"></i></div>`;
+ }else{
+  meta=g.done?`🏆 בוצע${g.doneAt?" ב־"+parseKey(g.doneAt).toLocaleDateString("he-IL"):""}`:"מחכה לביצוע…";
+ }
+ return `<article class="goal ${g.done?"done":""}" style="--gc:${g.color}" data-id="${g.id}">
+  <div class="g-head"><span class="g-emoji">${g.emoji}</span>
+   <h3 class="g-title">${esc(g.title)}</h3>
+   <span class="g-type">${isStreak?"🔥 רצף":"✅ חד־פעמית"}</span></div>
+  <p class="g-meta">${meta}</p>${progress}
+  <div class="g-actions">
+   ${isStreak
+     ?`<button class="btn small main ${markedToday?"marked-today":""}" data-act="mark">${markedToday?"✔ בוצע היום":"סימון היום"}</button>
+       <button class="mini-btn" data-act="cal">📅 לוח שנה</button>`
+     :`<button class="btn small main ${g.done?"marked-today":""}" data-act="toggle">${g.done?"✔ בוצע — לבטל?":"סימון כבוצע"}</button>`}
+   <button class="mini-btn" data-act="edit" aria-label="עריכה">✏️</button>
+   <button class="mini-btn danger" data-act="del" aria-label="מחיקה">🗑️</button>
+  </div>
+  ${isStreak?`<div class="calendar ${openCals.has(g.id)?"open":""}">${calendarHTML(g)}</div>`:""}
+ </article>`;
+}
+function calendarHTML(g){
+ const today=new Date();today.setHours(0,0,0,0);
+ let html="";
+ for(let m=0;m<12;m++){
+  const days=new Date(YEAR,m+1,0).getDate();
+  html+=`<div class="cal-month"><h4>${MONTHS[m]}</h4><div class="cal-grid">`;
+  for(let d=1;d<=days;d++){
+   const dt=new Date(YEAR,m,d),k=dateKey(dt);
+   const on=g.marks&&g.marks[k],future=dt>today,isToday=dt.getTime()===today.getTime();
+   html+=`<button type="button" class="day ${on?"on":""} ${isToday?"today":""}" data-day="${k}" ${future?"disabled":""} title="${d} ב${MONTHS[m]}">${d}</button>`;
+  }
+  html+="</div></div>";
+ }
+ return html;
+}
+function renderGoals(){
+ let list=state.goals.slice();
+ if(filter==="streak")list=list.filter(g=>g.type==="streak");
+ if(filter==="once")list=list.filter(g=>g.type==="once"&&!g.done);
+ if(filter==="done")list=list.filter(g=>g.type==="once"&&g.done);
+ list.sort((a,b)=>(a.done?1:0)-(b.done?1:0)||b.created-a.created);
+ $("#goalsList").innerHTML=list.map(goalCard).join("");
+ $("#emptyState").style.display=state.goals.length?"none":"block";
+ if(state.goals.length&&!list.length)
+  $("#goalsList").innerHTML=`<div class="empty" style="grid-column:1/-1"><span class="big">🔍</span>אין מטרות בקטגוריה הזו עדיין.</div>`;
+}
+function renderMonths(){
+ const counts=Array(12).fill(0);
+ for(const g of state.goals){
+  if(g.type==="streak")for(const k of Object.keys(g.marks||{}))
+   if(g.marks[k]&&k.startsWith(YEAR+"-"))counts[Number(k.slice(5,7))-1]++;
+  if(g.type==="once"&&g.done&&g.doneAt&&g.doneAt.startsWith(YEAR+"-"))
+   counts[Number(g.doneAt.slice(5,7))-1]++;
+ }
+ const max=Math.max(1,...counts);
+ /* DOM order January..December inside an RTL flex row => January rightmost, December leftmost */
+ $("#monthsChart").innerHTML=counts.map((c,i)=>
+  `<div class="month-col"><span class="month-val">${c||""}</span>
+   <div class="month-bar" style="height:${Math.max(3,c/max*104)}px" title="${MONTHS[i]}: ${c}"></div>
+   <span class="month-name">${MONTHS_SHORT[i]}</span></div>`).join("");
+}
+function renderBadges(){
+ const s=allStats();let totalEarned=0;
+ $("#badgeCats").innerHTML=BADGE_CATS.map((cat,ci)=>{
+  const earned=cat.badges.filter((b,bi)=>state.earned[ci+"-"+bi]||b.test(s)).length;
+  totalEarned+=earned;
+  return `<div class="badge-cat">
+   <div class="badge-cat-head"><h3>${cat.name}</h3><span class="badge-count">${earned}/10</span>
+   <div class="cat-progress"><i style="width:${earned*10}%"></i></div></div>
+   <div class="badges">${cat.badges.map((b,bi)=>{
+     const got=!!state.earned[ci+"-"+bi]||b.test(s);
+     return `<div class="badge ${got?"earned":""}"><span class="b-ico">${got?b.icon:"🔒"}</span><b>${b.name}</b><span>${b.desc}</span></div>`;
+    }).join("")}</div></div>`;
+ }).join("");
+ $("#badgeTotal").textContent="("+totalEarned+"/50)";
+}
+function renderIdeas(){
+ $("#ideas").innerHTML=IDEAS.map((idea,i)=>
+  `<button class="idea" data-idea="${i}">${idea.e} ${esc(idea.t)} ${idea.type==="streak"?"🔥":"✅"}</button>`).join("");
+}
+function applyTheme(){
+ document.body.dataset.palette=state.palette;
+ document.body.classList.toggle("dark",!!state.dark);
+ $("#darkBtn").textContent=state.dark?"☀️":"🌙";
+ $("#soundBtn").textContent=state.muted?"🔇":"🔊";
+ const meta=document.querySelector('meta[name="theme-color"]');
+ meta.content=state.palette==="sea"?"#0891b2":state.palette==="sunset"?"#e11d48":"#7c3aed";
+}
+function renderAll(){applyTheme();renderHeader();renderGoals();renderMonths();renderBadges();}
+
+/* ---------- goal form ---------- */
+let editingId=null,formType="streak",formColor=COLORS[0],formEmoji=EMOJIS[0];
+function buildPickers(){
+ $("#colorPick").innerHTML=COLORS.map(c=>`<button type="button" class="swatch ${c===formColor?"sel":""}" data-color="${c}" style="background:${c}" aria-label="צבע"></button>`).join("");
+ $("#emojiPick").innerHTML=EMOJIS.map(e=>`<button type="button" class="emoji-opt ${e===formEmoji?"sel":""}" data-emoji="${e}">${e}</button>`).join("");
+ $$("#goalModalBg .type-opt").forEach(b=>b.classList.toggle("sel",b.dataset.type===formType));
+ $("#targetField").style.display=formType==="streak"?"block":"none";
+}
+function openGoalForm(goal){
+ editingId=goal?goal.id:null;
+ $("#goalModalTitle").textContent=goal?"עריכת מטרה":"מטרה חדשה";
+ $("#gTitle").value=goal?goal.title:"";
+ $("#gTarget").value=goal&&goal.target?goal.target:"";
+ formType=goal?goal.type:"streak";
+ formColor=goal?goal.color:COLORS[state.goals.length%COLORS.length];
+ formEmoji=goal?goal.emoji:EMOJIS[0];
+ buildPickers();
+ $("#goalModalBg").classList.add("open");
+ setTimeout(()=>$("#gTitle").focus(),80);
+}
+function closeGoalForm(){$("#goalModalBg").classList.remove("open");editingId=null;}
+function saveGoal(){
+ const title=$("#gTitle").value.trim();
+ if(!title){toast("צריך לכתוב מה המטרה 🙂");$("#gTitle").focus();return;}
+ const targetRaw=parseInt($("#gTarget").value,10);
+ const target=formType==="streak"&&targetRaw>0?Math.min(365,targetRaw):null;
+ if(editingId){
+  const g=state.goals.find(x=>x.id===editingId);
+  if(g){g.title=title;g.type=formType;g.target=target;g.color=formColor;g.emoji=formEmoji;
+   if(g.type==="streak"&&!g.marks)g.marks={};}
+  toast("המטרה עודכנה ✏️");
+ }else{
+  state.goals.push({id:uid(),title,type:formType,target,color:formColor,emoji:formEmoji,
+   done:false,doneAt:null,marks:{},created:Date.now()});
+  toast("המטרה נוספה ללוח 🎯");playSound("mark");
+ }
+ save();closeGoalForm();checkBadges();renderAll();
+}
+function addIdea(i){
+ const idea=IDEAS[i];
+ state.goals.push({id:uid(),title:idea.t,type:idea.type,target:null,color:idea.c,emoji:idea.e,
+  done:false,doneAt:null,marks:{},created:Date.now()});
+ save();toast("נוסף ללוח: "+idea.e+" "+idea.t);playSound("mark");checkBadges();renderAll();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- events ---------- */
+$("#addBtn").addEventListener("click",()=>openGoalForm(null));
+$("#cancelGoalBtn").addEventListener("click",closeGoalForm);
+$("#saveGoalBtn").addEventListener("click",saveGoal);
+$("#gTitle").addEventListener("keydown",e=>{if(e.key==="Enter")saveGoal();});
+$("#goalModalBg").addEventListener("click",e=>{
+ if(e.target.id==="goalModalBg")closeGoalForm();
+ const t=e.target.closest(".type-opt");if(t){formType=t.dataset.type;buildPickers();}
+ const c=e.target.closest("[data-color]");if(c){formColor=c.dataset.color;buildPickers();}
+ const em=e.target.closest("[data-emoji]");if(em){formEmoji=em.dataset.emoji;buildPickers();}
+});
+$("#filters").addEventListener("click",e=>{
+ const b=e.target.closest(".filter");if(!b)return;
+ filter=b.dataset.f;$$("#filters .filter").forEach(x=>x.classList.toggle("active",x===b));renderGoals();
+});
+$("#ideas").addEventListener("click",e=>{
+ const b=e.target.closest("[data-idea]");if(b)addIdea(Number(b.dataset.idea));
+});
+$("#goalsList").addEventListener("click",e=>{
+ const card=e.target.closest(".goal");if(!card)return;
+ const g=state.goals.find(x=>x.id===card.dataset.id);if(!g)return;
+ const dayBtn=e.target.closest("[data-day]");
+ if(dayBtn&&!dayBtn.disabled){
+  const k=dayBtn.dataset.day;g.marks=g.marks||{};
+  if(g.marks[k])delete g.marks[k];else{g.marks[k]=true;playSound("mark");}
+  save();checkBadges();renderAll();return;
+ }
+ const btn=e.target.closest("[data-act]");if(!btn)return;
+ const act=btn.dataset.act;
+ if(act==="mark"){
+  g.marks=g.marks||{};const k=todayKey();
+  if(g.marks[k]){delete g.marks[k];toast("הסימון של היום בוטל");}
+  else{g.marks[k]=true;const s=streakStats(g);confetti(90);playSound("mark");
+   toast("🔥 סומן! רצף נוכחי: "+s.current+" · סך הכול: "+s.total+" ימים");}
+  save();checkBadges();renderAll();
+ }
+ if(act==="toggle"){
+  g.done=!g.done;g.doneAt=g.done?todayKey():null;
+  if(g.done){confetti(150);playSound("done");toast("🏆 בוצע! כל הכבוד");}
+  save();checkBadges();renderAll();
+ }
+ if(act==="cal"){openCals.has(g.id)?openCals.delete(g.id):openCals.add(g.id);renderGoals();}
+ if(act==="edit")openGoalForm(g);
+ if(act==="del"){
+  if(confirm("למחוק את המטרה ״"+g.title+"״? אי אפשר לשחזר.")){
+   state.goals=state.goals.filter(x=>x.id!==g.id);openCals.delete(g.id);
+   save();toast("המטרה נמחקה");renderAll();
+  }
+ }
+});
+function saveName(){
+ const v=$("#nameInput").value.trim();
+ if(!v){toast("כתבו שם קודם 🙂");return;}
+ state.name=v.slice(0,30);save();checkBadges();renderAll();
+ toast(greeting()[0]+", "+state.name+" 👋");confetti(70);playSound("mark");
+}
+$("#saveNameBtn").addEventListener("click",saveName);
+$("#nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")saveName();});
+$("#editNameBtn").addEventListener("click",()=>{
+ $("#nameRow").style.display="flex";$("#nameEditRow").style.display="none";
+ $("#nameInput").value=state.name;$("#nameInput").focus();$("#nameInput").select();
+});
+$("#removeNameBtn").addEventListener("click",()=>{
+ if(confirm("להסיר את השם מהלוח?")){state.name="";save();renderAll();}
+});
+$("#dismissHint").addEventListener("click",()=>{state.hintDismissed=true;save();renderHeader();});
+$("#darkBtn").addEventListener("click",()=>{state.dark=!state.dark;save();applyTheme();});
+$("#soundBtn").addEventListener("click",()=>{
+ state.muted=!state.muted;save();applyTheme();
+ toast(state.muted?"🔇 הצלילים כבויים":"🔊 הצלילים דולקים");if(!state.muted)playSound("mark");
+});
+function renderPalettes(){
+ $("#paletteList").innerHTML=PALETTES.map(p=>
+  `<button class="palette-opt ${state.palette===p.id?"sel":""}" data-palette="${p.id}">
+   <span class="dots">${p.dots.map(d=>`<i style="background:${d}"></i>`).join("")}</span>
+   <b>${p.name}${p.id==="purple"?" (ברירת מחדל)":""}</b>
+   ${state.palette===p.id?'<span class="check">✓</span>':""}</button>`).join("");
+}
+$("#paletteBtn").addEventListener("click",()=>{renderPalettes();$("#paletteModalBg").classList.add("open");});
+$("#closePaletteBtn").addEventListener("click",()=>$("#paletteModalBg").classList.remove("open"));
+$("#paletteModalBg").addEventListener("click",e=>{
+ if(e.target.id==="paletteModalBg")e.currentTarget.classList.remove("open");
+ const b=e.target.closest("[data-palette]");if(!b)return;
+ state.palette=b.dataset.palette;state.flags.paletteChanged=true;save();
+ applyTheme();renderPalettes();checkBadges();renderBadges();renderHeader();playSound("mark");
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeGoalForm();$("#paletteModalBg").classList.remove("open");}
+});
+setInterval(renderHeader,30000);
+
+/* ---------- init ---------- */
+renderIdeas();
+checkBadges(false);
+renderAll();
+</script>
+</body>
+</html>
